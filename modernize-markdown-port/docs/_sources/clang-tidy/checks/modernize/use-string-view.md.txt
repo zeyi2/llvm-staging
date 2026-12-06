@@ -104,18 +104,12 @@ void bar() {
 
 ## Options
 
-(modernize-use-string-view-check-overloaded-functions)=
-
 ```{option} CheckOverloadedFunctions
 If `true`, the check will also consider overloaded functions for
 `string_view` conversion suggestions. If `false`, overloaded
 functions are skipped to avoid potential issues with ambiguous
-conversions.
-
-Default is `false`.
+conversions. Default is `false`.
 ```
-
-(modernize-use-string-view-ignored-functions)=
 
 ```{option} IgnoredFunctions
 A semicolon-separated list of the names of functions or methods to be
@@ -128,8 +122,6 @@ against only the type name (i.e. `Type`).
 
 Default is `toString$;ToString$;to_string$`.
 ```
-
-(modernize-use-string-view-replacement-string-view-class)=
 
 ```{option} ReplacementStringViewClass
 A semicolon-separated list of `string=string_view` pairs for replacing

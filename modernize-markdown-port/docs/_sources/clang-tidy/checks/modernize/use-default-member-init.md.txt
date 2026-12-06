@@ -28,13 +28,11 @@ struct A {
 
 ```{note}
 Only converts member initializers for built-in types, enums, and pointers.
-The [readability-redundant-member-init](https://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-member-init.html) check will remove redundant member
+The {doc}`readability-redundant-member-init <../readability/redundant-member-init>` check will remove redundant member
 initializers for classes.
 ```
 
 ## Options
-
-(modernize-use-default-member-init-use-assignment)=
 
 ````{option} UseAssignment
 If this option is set to `true`, the check will initialize
@@ -51,15 +49,11 @@ struct A {
 Default is `false`.
 ````
 
-(modernize-use-default-member-init-ignore-macros)=
-
 ```{option} IgnoreMacros
 If this option is set to `true`, the check will not warn
 about members declared inside macros.
 Default is `true`.
 ```
-
-(modernize-use-default-member-init-ignore-non-visible-references)=
 
 ```{option} IgnoreNonVisibleReferences
 If this option is set to `true`, the check will not warn

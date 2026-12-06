@@ -66,21 +66,17 @@ class CC {
 auto CC::m() -> S { return {0}; } // error
 ```
 
-This code fails to compile because the S in the context of f refers to the
+This code fails to compile because the `S` in the context of `f` refers to the
 equally named function parameter.
-Similarly, the S in the context of m refers to the equally named class member.
+Similarly, the `S` in the context of `m` refers to the equally named class member.
 The check can currently only detect and avoid a clash with a function parameter name.
 
 ## Options
-
-(modernize-use-trailing-return-type-transform-functions)=
 
 ```{option} TransformFunctions
 When set to `true`, function declarations will be transformed to use trailing
 return. Default is `true`.
 ```
-
-(modernize-use-trailing-return-type-transform-lambdas)=
 
 ```{option} TransformLambdas
 Controls how lambda expressions are transformed to use trailing

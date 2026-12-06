@@ -8,22 +8,20 @@ Finds common idioms which can be replaced by standard functions from the
 
 Covered scenarios:
 
-| Expression | Replacement |
-| --- | --- |
-| `x && !(x & (x - 1))` | `std::has_single_bit(x)` |
-| `(x != 0) && !(x & (x - 1))` | `std::has_single_bit(x)` |
-| `(x > 0) && !(x & (x - 1))` | `std::has_single_bit(x)` |
-| `std::bitset<N>(x).count()` | `std::popcount(x)` |
-| `x << 3 \| x >> 61` | `std::rotl(x, 3)` |
-| `x << 61 \| x >> 3` | `std::rotr(x, 3)` |
+| Expression                     | Replacement              |
+| ------------------------------ | ------------------------ |
+| `x && !(x & (x - 1))`          | `std::has_single_bit(x)` |
+| `(x != 0) && !(x & (x - 1))`   | `std::has_single_bit(x)` |
+| `(x > 0) && !(x & (x - 1))`    | `std::has_single_bit(x)` |
+| `std::bitset<N>(x).count()`    | `std::popcount(x)`       |
+| `x << 3 \| x >> 61`            | `std::rotl(x, 3)`        |
+| `x << 61 \| x >> 3`            | `std::rotr(x, 3)`        |
 
 ## Options
 
-(modernize-use-std-bit-honor-int-promotion)=
-
 ````{option} HonorIntPromotion
-When set to `true`, insert explicit cast to make sure the
-type of the substituted expression is unchanged. Example:
+When set to `true`, insert explicit cast to make sure the type of the
+substituted expression is unchanged. Example:
 
 ```c++
 // Return type is deduced as 'int' (not 'unsigned char') due to implicit conversions.
@@ -41,5 +39,6 @@ auto foo(unsigned char x) {
   return static_cast<int>(std::rotl(x, 3));
 }
 ```
+
 Default is `false`.
 ````

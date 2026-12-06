@@ -70,8 +70,6 @@ void instantiate() {
 
 ## Options
 
-(modernize-use-scoped-lock-warn-on-single-locks)=
-
 ```{option} WarnOnSingleLocks
 When `true`, the check will warn on single `std::lock_guard` declarations.
 Set this option to `false` if you want to get warnings only on multiple
@@ -79,11 +77,9 @@ Set this option to `false` if you want to get warnings only on multiple
 `std::scoped_lock`. Default is `true`.
 ```
 
-(modernize-use-scoped-lock-warn-on-using-and-typedef)=
-
 ````{option} WarnOnUsingAndTypedef
 When `true`, the check will emit warnings if `std::lock_guard` is used
-in `using` or `typedef` context. Default is `true`.
+in `using` or `typedef` context.
 
 ```c++
 template <typename T>
@@ -95,4 +91,6 @@ typedef std::lock_guard<std::mutex> LockDef; // warning: use 'std::scoped_lock' 
 
 using std::lock_guard; // warning: use 'std::scoped_lock' instead of 'std::lock_guard'
 ```
+
+Default is `true`.
 ````

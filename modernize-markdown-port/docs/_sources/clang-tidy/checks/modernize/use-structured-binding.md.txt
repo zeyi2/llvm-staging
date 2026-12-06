@@ -9,47 +9,47 @@ suggests replacing them.
 This check finds three code patterns and recommends using structured bindings
 for clearer, more idiomatic C++17 code.
 
-1\. Decompose a pair variable by assigning its members to separate variables
-right after its definition:
+1. Decompose a pair variable by assigning its members to separate variables
+   right after its definition:
 
-```c++
-auto p = getPair<int, int>();
-int x = p.first;
-int y = p.second;
+   ```c++
+   auto p = getPair<int, int>();
+   int x = p.first;
+   int y = p.second;
 
-into:
+   into:
 
-auto [x, y] = getPair<int, int>();
-```
+   auto [x, y] = getPair<int, int>();
+   ```
 
 2. Use `std::tie` to decompose a pair into two predefined variables:
 
-```c++
-int a;
-int b;
-std::tie(a, b) = getPair<int, int>();
+   ```c++
+   int a;
+   int b;
+   std::tie(a, b) = getPair<int, int>();
 
-into:
+   into:
 
-auto [a, b] = getPair<int, int>();
-```
+   auto [a, b] = getPair<int, int>();
+   ```
 
-3\. Manually decompose a pair by assigning to its members to local variables
-in a range-based for loop:
+3. Manually decompose a pair by assigning to its members to local variables
+   in a range-based for loop:
 
-```c++
-for (auto p : vecOfPairs) {
-  int x = p.first;
-  int y = p.second;
-  // ...
-}
+   ```c++
+   for (auto p : vecOfPairs) {
+     int x = p.first;
+     int y = p.second;
+     // ...
+   }
 
-into:
+   into:
 
-for (auto [x, y] : vecOfPairs) {
-  // use x and y
-}
-```
+   for (auto [x, y] : vecOfPairs) {
+     // use x and y
+   }
+   ```
 
 ## Limitations
 

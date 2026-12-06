@@ -10,7 +10,8 @@ The replaced and replacement functions can be customised by configuration
 options. Each argument that is the result of a call to
 `std::string::c_str()` and `std::string::data()` will have that
 now-unnecessary call removed in a similar manner to the
-[readability-redundant-string-cstr](https://clang.llvm.org/extra/clang-tidy/checks/readability/redundant-string-cstr.html) check.
+{doc}`readability-redundant-string-cstr <../readability/redundant-string-cstr>`
+check.
 
 In other words, it turns lines like:
 
@@ -24,7 +25,7 @@ into:
 std::println(stderr, "The {} is {:3}", description, value);
 ```
 
-If the [`ReplacementPrintFunction`](#modernize-use-std-print-replacement-print-function) or [`ReplacementPrintlnFunction`](#modernize-use-std-print-replacement-println-function) options
+If {option}`ReplacementPrintFunction` or {option}`ReplacementPrintlnFunction`
 are left at or set to their default values then this check is only enabled
 with `-std=c++23` or later.
 
@@ -38,8 +39,9 @@ will always be a single string literal.
 The check doesn't do a bad job, but it's not perfect. In particular:
 
 - It assumes that the format string is correct for the arguments. If you
-  get any warnings when compiling with `-Wformat` then misbehaviour is
-  possible.
+  get any warnings when compiling with
+  [`-Wformat`](https://clang.llvm.org/docs/DiagnosticsReference.html#wformat)
+  then misbehaviour is possible.
 
 - At the point that the check runs, the AST contains a single
   `StringLiteral` for the format string where escapes have been expanded.
@@ -70,14 +72,14 @@ be left unchanged.
 If the call is deemed suitable for conversion then:
 
 - `printf`, `fprintf`, `absl::PrintF`, `absl::FPrintF` and any
-  functions specified by the [`PrintfLikeFunctions`](#modernize-use-std-print-printf-like-functions) option or
-  [`FprintfLikeFunctions`](#modernize-use-std-print-fprintf-like-functions) are replaced with the function specified by the
-  [`ReplacementPrintlnFunction`](#modernize-use-std-print-replacement-println-function) option if the format string ends with `\n`
-  or [`ReplacementPrintFunction`](#modernize-use-std-print-replacement-print-function) otherwise.
+  functions specified by {option}`PrintfLikeFunctions` or
+  {option}`FprintfLikeFunctions` are replaced with the function specified by
+  {option}`ReplacementPrintlnFunction` if the format string ends with `\n`
+  or {option}`ReplacementPrintFunction` otherwise.
 - the format string is rewritten to use the `std::formatter` language. If
   a `\n` is found at the end of the format string not preceded by `r`
-  then it is removed and [`ReplacementPrintlnFunction`](#modernize-use-std-print-replacement-println-function) is used rather than
-  [`ReplacementPrintFunction`](#modernize-use-std-print-replacement-print-function).
+  then it is removed and {option}`ReplacementPrintlnFunction` is used rather
+  than {option}`ReplacementPrintFunction`.
 - any arguments that corresponded to `%p` specifiers that
   `std::formatter` wouldn't accept are wrapped in a `static_cast`
   to `const void *`.
@@ -85,8 +87,8 @@ If the call is deemed suitable for conversion then:
   is of `signed char` or `unsigned char` type are wrapped in a
   `reinterpret_cast<const char *>`.
 - any arguments where the format string and the parameter differ in
-  signedness will be wrapped in an appropriate `static_cast` if [`StrictMode`](#modernize-use-std-print-strict-mode)
-  is enabled.
+  signedness will be wrapped in an appropriate `static_cast` if
+  [`StrictMode`](#modernize-use-std-print-strict-mode) is enabled.
 - any arguments that end in a call to `std::string::c_str()` or
   `std::string::data()` will have that call removed.
 
@@ -101,7 +103,8 @@ functions like `printf` and printing signed or unsigned integer types
 `size_t` and `ssize_t`) as the opposite signedness to ensure that
 the output matches that of `printf`. This does not apply when
 converting from non-variadic functions such as `absl::PrintF` and
-`fmt::printf`. For example, with [`StrictMode`](#modernize-use-std-print-strict-mode) enabled:
+`fmt::printf`. For example, with
+[`StrictMode`](#modernize-use-std-print-strict-mode) enabled:
 
 ```c++
 int i = -42;
@@ -117,12 +120,9 @@ std::print("{} {}\n", static_cast<unsigned int>(i), static_cast<int>(u));
 
 to ensure that the output will continue to be the unsigned representation
 of `-42` and the signed representation of `0xffffffff` (often
-`4294967254` and `-1` respectively.) When `false`,
+`4294967254` and `-1` respectively.) When `false` (which is the default),
 these casts will not be added which may cause a change in the output.
-Default is `false`.
 ````
-
-(modernize-use-std-print-printf-like-functions)=
 
 ```{option} PrintfLikeFunctions
 A semicolon-separated list of regular expressions matching the
@@ -130,12 +130,10 @@ A semicolon-separated list of regular expressions matching the
 that the first parameter contains the printf-style format string and the
 arguments to be formatted follow immediately afterwards. Qualified member
 function names are supported, but the replacement function name must be
-unqualified. If neither this option nor [`FprintfLikeFunctions`](#modernize-use-std-print-fprintf-like-functions) are set then
+unqualified. If neither this option nor {option}`FprintfLikeFunctions` are set then
 the default value is `printf; absl::PrintF`, otherwise it is the empty
 string.
 ```
-
-(modernize-use-std-print-fprintf-like-functions)=
 
 ```{option} FprintfLikeFunctions
 A semicolon-separated list of regular expressions matching the
@@ -144,11 +142,9 @@ that the first parameter is retained, the second parameter contains the
 printf-style format string and the arguments to be formatted follow
 immediately afterwards. Qualified member function names are supported,
 but the replacement function name must be unqualified. If neither this
-option nor [`PrintfLikeFunctions`](#modernize-use-std-print-printf-like-functions) are set then the default value is
+option nor {option}`PrintfLikeFunctions` are set then the default value is
 `fprintf;absl::FPrintF`, otherwise it is the empty string.
 ```
-
-(modernize-use-std-print-replacement-print-function)=
 
 ```{option} ReplacementPrintFunction
 The function that will be used to replace `printf`, `fprintf` etc.
@@ -158,8 +154,6 @@ function provides an interface that is compatible with `std::print`. A
 suitable candidate would be `fmt::print`.
 ```
 
-(modernize-use-std-print-replacement-println-function)=
-
 ```{option} ReplacementPrintlnFunction
 The function that will be used to replace `printf`, `fprintf` etc.
 during conversion rather than the default `std::println` when the
@@ -168,12 +162,10 @@ function provides an interface that is compatible with `std::println`.
 A suitable candidate would be `fmt::println`.
 ```
 
-(modernize-use-std-print-print-header)=
-
 ```{option} PrintHeader
 The header that must be included for the declaration of
-[`ReplacementPrintFunction`](#modernize-use-std-print-replacement-print-function) so that a `#include` directive can be
-added if required. If [`ReplacementPrintFunction`](#modernize-use-std-print-replacement-print-function) is `std::print`
+{option}`ReplacementPrintFunction` so that a `#include` directive can be
+added if required. If {option}`ReplacementPrintFunction` is `std::print`
 then this option will default to `<print>`, otherwise this option will
 default to nothing and no `#include` directive will be added.
 ```

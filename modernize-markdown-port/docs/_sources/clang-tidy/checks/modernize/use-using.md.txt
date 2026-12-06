@@ -40,13 +40,10 @@ This check requires using C++11 or higher to run.
 
 ## Options
 
-(modernize-use-using-ignore-macros)=
-
 ```{option} IgnoreMacros
-If set to `true`, the check will not give warnings inside macros. Default is `true`.
+If set to `true`, the check will not give warnings inside macros. Default
+is `true`.
 ```
-
-(modernize-use-using-ignore-extern-c)=
 
 ```{option} IgnoreExternC
 If set to `true`, the check will not give warning inside `extern "C"`

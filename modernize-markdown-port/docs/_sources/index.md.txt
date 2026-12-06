@@ -1,72 +1,50 @@
-# Modernize Markdown port
+```{title} Welcome to Extra Clang Tools's documentation!
+```
 
-Forty check documents, in four batches of ten. Each batch is prepared for a
-rename PR followed by a Markdown conversion PR.
+# Introduction
 
-## Batch 1
+Welcome to the clang-tools-extra project which contains extra tools built using
+Clang's tooling APIs.
 
 ```{toctree}
 :maxdepth: 1
 
-clang-tidy/checks/modernize/avoid-bind
-clang-tidy/checks/modernize/avoid-c-arrays
-clang-tidy/checks/modernize/avoid-c-style-cast
-clang-tidy/checks/modernize/concat-nested-namespaces
-clang-tidy/checks/modernize/deprecated-headers
-clang-tidy/checks/modernize/loop-convert
-clang-tidy/checks/modernize/macro-to-enum
-clang-tidy/checks/modernize/make-shared
-clang-tidy/checks/modernize/make-unique
-clang-tidy/checks/modernize/min-max-use-initializer-list
+ReleaseNotes
 ```
 
-## Batch 2
+# Contents
 
 ```{toctree}
-:maxdepth: 1
+:maxdepth: 2
 
-clang-tidy/checks/modernize/pass-by-value
-clang-tidy/checks/modernize/raw-string-literal
-clang-tidy/checks/modernize/replace-auto-ptr
-clang-tidy/checks/modernize/replace-disallow-copy-and-assign-macro
-clang-tidy/checks/modernize/replace-random-shuffle
-clang-tidy/checks/modernize/type-traits
-clang-tidy/checks/modernize/use-auto
-clang-tidy/checks/modernize/use-constraints
-clang-tidy/checks/modernize/use-default-member-init
-clang-tidy/checks/modernize/use-designated-initializers
+clang-tidy/index
+clang-include-fixer
+clang-change-namespace
+clang-reorder-fields
+modularize
+pp-trace
+clangd <https://clangd.llvm.org/>
+clang-doc
+Maintainers
 ```
 
-## Batch 3
+# Doxygen Documentation
 
-```{toctree}
-:maxdepth: 1
+The Doxygen documentation describes the **internal** software that makes up the
+tools of clang-tools-extra, not the **external** use of these tools. The Doxygen
+documentation contains no instructions about how to use the tools, only the APIs
+that make up the software. For usage instructions, please see the user's guide
+or reference manual for each tool.
 
-clang-tidy/checks/modernize/use-emplace
-clang-tidy/checks/modernize/use-equals-default
-clang-tidy/checks/modernize/use-equals-delete
-clang-tidy/checks/modernize/use-integer-sign-comparison
-clang-tidy/checks/modernize/use-nodiscard
-clang-tidy/checks/modernize/use-noexcept
-clang-tidy/checks/modernize/use-nullptr
-clang-tidy/checks/modernize/use-override
-clang-tidy/checks/modernize/use-ranges
-clang-tidy/checks/modernize/use-scoped-lock
-```
+- <a href="doxygen/annotated.html">Doxygen documentation</a>
 
-## Batch 4
+:::{note}
+This documentation is generated directly from the source code with doxygen.
+Since the tools of clang-tools-extra are constantly under active
+development, what you're about to read is out of date!
+:::
 
-```{toctree}
-:maxdepth: 1
+# Indices and tables
 
-clang-tidy/checks/modernize/use-std-bit
-clang-tidy/checks/modernize/use-std-format
-clang-tidy/checks/modernize/use-std-numbers
-clang-tidy/checks/modernize/use-std-print
-clang-tidy/checks/modernize/use-string-view
-clang-tidy/checks/modernize/use-structured-binding
-clang-tidy/checks/modernize/use-trailing-return-type
-clang-tidy/checks/modernize/use-transparent-functors
-clang-tidy/checks/modernize/use-uncaught-exceptions
-clang-tidy/checks/modernize/use-using
-```
+- {ref}`genindex`
+- {ref}`search`

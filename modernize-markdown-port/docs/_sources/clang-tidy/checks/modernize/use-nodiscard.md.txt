@@ -47,11 +47,12 @@ transforms to:
 
 (modernize-use-nodiscard-replacement-string)=
 
-````{option} ReplacementString
+```{option} ReplacementString
 Specifies a macro to use instead of `[[nodiscard]]`. This is useful when
 maintaining source code that needs to compile with a pre-C++17 compiler.
+```
 
-Example:
+### Example
 
 ```c++
 bool empty() const;
@@ -65,18 +66,17 @@ NO_DISCARD bool empty() const;
 NO_DISCARD bool empty(int i) const;
 ```
 
-if the [`ReplacementString`](#modernize-use-nodiscard-replacement-string) option is set to `NO_DISCARD`.
+if [`ReplacementString`](#modernize-use-nodiscard-replacement-string) is set to
+`NO_DISCARD`.
 
 ```{note}
-If the [`ReplacementString`](#modernize-use-nodiscard-replacement-string) is not a C++ attribute, but instead a
-macro, then that macro must be defined in scope or the fix-it will not be
-applied.
+If [`ReplacementString`](#modernize-use-nodiscard-replacement-string) is not a
+C++ attribute, but instead a macro, then that macro must be defined in scope or
+the fix-it will not be applied.
 ```
-
-````
 
 ```{note}
 For alternative `__attribute__` syntax options to mark functions as
-`[[nodiscard]]` in non-c++17 source code.
-See <https://clang.llvm.org/docs/AttributeReference.html#nodiscard-warn-unused-result>
+`[[nodiscard]]` in non-C++17 source code, see
+<https://clang.llvm.org/docs/AttributeReference.html#nodiscard-warn-unused-result>.
 ```
