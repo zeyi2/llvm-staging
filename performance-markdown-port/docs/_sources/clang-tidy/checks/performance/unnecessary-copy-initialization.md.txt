@@ -59,7 +59,7 @@ references is not tied to mutations of the container. An example are view
 types that don't own the underlying data. Like for
 [`AllowedTypes`](#performance-unnecessary-copy-initialization-allowed-types)
 above, regular expressions are accepted and the inclusion of `::` determines
-whether the qualified typename is matched or not.
+whether the qualified typename is matched or not. Default is an empty string.
 ```
 
 ## Limitations
