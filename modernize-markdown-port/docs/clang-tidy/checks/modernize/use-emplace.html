@@ -959,21 +959,21 @@ deduces them as integers, which don’t convert to pointers)</p></li>
 <dt class="sig sig-object std" id="cmdoption-arg-ContainersWithPushBack">
 <span class="sig-name descname"><span class="pre">ContainersWithPushBack</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-ContainersWithPushBack" title="Link to this definition">¶</a></dt>
 <dd><p>Semicolon-separated list of class names of custom containers that support
-<code class="docutils literal notranslate"><span class="pre">push_back</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">push_back</span></code>. Default is <code class="docutils literal notranslate"><span class="pre">::std::vector;</span> <span class="pre">::std::list;</span> <span class="pre">::std::deque</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-ContainersWithPush">
 <span class="sig-name descname"><span class="pre">ContainersWithPush</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-ContainersWithPush" title="Link to this definition">¶</a></dt>
 <dd><p>Semicolon-separated list of class names of custom containers that support
-<code class="docutils literal notranslate"><span class="pre">push</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">push</span></code>. Default is <code class="docutils literal notranslate"><span class="pre">::std::stack;</span> <span class="pre">::std::queue;</span> <span class="pre">::std::priority_queue</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-ContainersWithPushFront">
 <span class="sig-name descname"><span class="pre">ContainersWithPushFront</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-ContainersWithPushFront" title="Link to this definition">¶</a></dt>
 <dd><p>Semicolon-separated list of class names of custom containers that support
-<code class="docutils literal notranslate"><span class="pre">push_front</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">push_front</span></code>. Default is <code class="docutils literal notranslate"><span class="pre">::std::forward_list;</span> <span class="pre">::std::list;</span> <span class="pre">::std::deque</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -991,13 +991,15 @@ deduces them as integers, which don’t convert to pointers)</p></li>
 <dl class="std option" id="modernize-use-emplace-smart-pointers">
 <dt class="sig sig-object std" id="cmdoption-arg-SmartPointers">
 <span class="sig-name descname"><span class="pre">SmartPointers</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-SmartPointers" title="Link to this definition">¶</a></dt>
-<dd><p>Semicolon-separated list of class names of custom smart pointers.</p>
+<dd><p>Semicolon-separated list of class names of custom smart pointers. Default is
+<code class="docutils literal notranslate"><span class="pre">::std::shared_ptr;</span> <span class="pre">::std::unique_ptr;</span> <span class="pre">::std::auto_ptr;</span> <span class="pre">::std::weak_ptr</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-TupleTypes">
 <span class="sig-name descname"><span class="pre">TupleTypes</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-TupleTypes" title="Link to this definition">¶</a></dt>
-<dd><p>Semicolon-separated list of <code class="docutils literal notranslate"><span class="pre">std::tuple</span></code>-like class names.</p>
+<dd><p>Semicolon-separated list of <code class="docutils literal notranslate"><span class="pre">std::tuple</span></code>-like class names. Default is
+<code class="docutils literal notranslate"><span class="pre">::std::pair;</span> <span class="pre">::std::tuple</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -1005,7 +1007,7 @@ deduces them as integers, which don’t convert to pointers)</p></li>
 <span class="sig-name descname"><span class="pre">TupleMakeFunctions</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-TupleMakeFunctions" title="Link to this definition">¶</a></dt>
 <dd><p>Semicolon-separated list of <code class="docutils literal notranslate"><span class="pre">std::make_tuple</span></code>-like function names. Those
 function calls will be removed from <code class="docutils literal notranslate"><span class="pre">push_back</span></code> calls and turned into
-<code class="docutils literal notranslate"><span class="pre">emplace_back</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">emplace_back</span></code>. Default is <code class="docutils literal notranslate"><span class="pre">::std::make_pair;</span> <span class="pre">::std::make_tuple</span></code>.</p>
 </dd></dl>
 
 <dl class="std option">

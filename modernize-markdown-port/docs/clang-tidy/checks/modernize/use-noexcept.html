@@ -885,7 +885,7 @@ and <code class="docutils literal notranslate"><span class="pre">throw(&lt;excep
 to specify a macro to use instead of <code class="docutils literal notranslate"><span class="pre">noexcept</span></code>. This is useful when
 maintaining source code that uses custom exception specification marking other
 than <code class="docutils literal notranslate"><span class="pre">noexcept</span></code>. Fix-it hints will only be generated for non-throwing
-specifications.</p>
+specifications. Default is an empty string.</p>
 </dd></dl>
 
 <section id="id1">
@@ -904,11 +904,11 @@ specifications.</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-arg-UseNoexceptFalse">
 <span class="sig-name descname"><span class="pre">UseNoexceptFalse</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-UseNoexceptFalse" title="Link to this definition">¶</a></dt>
-<dd><p>Enabled by default, disabling will generate fix-it hints that remove
+<dd><p>If set to <code class="docutils literal notranslate"><span class="pre">false</span></code>, the check will generate fix-it hints that remove
 throwing dynamic exception specs, e.g., <code class="docutils literal notranslate"><span class="pre">throw(&lt;something&gt;)</span></code>,
 completely without providing a replacement text, except for
 destructors and delete operators that are <code class="docutils literal notranslate"><span class="pre">noexcept(true)</span></code> by
-default.</p>
+default. Default is <code class="docutils literal notranslate"><span class="pre">true</span></code>.</p>
 </dd></dl>
 
 </section>

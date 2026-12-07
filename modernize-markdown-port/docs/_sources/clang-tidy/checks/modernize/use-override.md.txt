@@ -47,13 +47,13 @@ with `override`. Default is `false`.
 ```{option} OverrideSpelling
 Specifies a macro to use instead of `override`. This is useful when
 maintaining source code that also needs to compile with a pre-C++11
-compiler.
+compiler. Default is `override`.
 ```
 
 ```{option} FinalSpelling
 Specifies a macro to use instead of `final`. This is useful when
 maintaining source code that also needs to compile with a pre-C++11
-compiler.
+compiler. Default is `final`.
 ```
 
 ```{note}
