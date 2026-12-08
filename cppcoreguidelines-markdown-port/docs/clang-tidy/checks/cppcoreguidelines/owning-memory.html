@@ -1016,7 +1016,8 @@ checking. Suppose you have code like the following:</p>
 therefore assignment of two <code class="docutils literal notranslate"><span class="pre">gsl::owner&lt;T*&gt;</span></code> is considered a move, which
 requires that the resource <code class="docutils literal notranslate"><span class="pre">Owner2</span></code> must have been released before the
 assignment. This kind of condition could be caught in later improvements of
-this check with flowsensitive analysis. Currently, the Clang Static Analyzer
+this check with flowsensitive analysis. Currently, the
+<a class="reference external" href="https://clang.llvm.org/docs/ClangStaticAnalyzer.html">Clang Static Analyzer</a>
 catches this bug for dynamic memory, but not for general types of resources.</p>
 </section>
 </section>
