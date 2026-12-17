@@ -16,46 +16,46 @@ easier to spot.
 ## Example
 
 ```c++
-// for directive cannot have default clause, no diagnostics.
+// ``for`` directive cannot have ``default`` clause, no diagnostics.
 void n0(const int a) {
 #pragma omp for
   for (int b = 0; b < a; b++)
     ;
 }
 
-// parallel directive.
+// ``parallel`` directive.
 
-// parallel directive can have default clause, but said clause is not
+// ``parallel`` directive can have ``default`` clause, but said clause is not
 // specified, diagnosed.
 void p0_0() {
 #pragma omp parallel
   ;
-  // WARNING: OpenMP directive parallel does not specify default
-  //          clause. Consider specifying default(none) clause.
+  // WARNING: OpenMP directive ``parallel`` does not specify ``default``
+  //          clause. Consider specifying ``default(none)`` clause.
 }
 
-// parallel directive can have default clause, and said clause is
-// specified, with none kind, all good.
+// ``parallel`` directive can have ``default`` clause, and said clause is
+// specified, with ``none`` kind, all good.
 void p0_1() {
 #pragma omp parallel default(none)
   ;
 }
 
-// parallel directive can have default clause, and said clause is
-// specified, but with shared kind, which is not none, diagnose.
+// ``parallel`` directive can have ``default`` clause, and said clause is
+// specified, but with ``shared`` kind, which is not ``none``, diagnose.
 void p0_2() {
 #pragma omp parallel default(shared)
   ;
-  // WARNING: OpenMP directive parallel specifies default(shared)
-  //          clause. Consider using default(none) clause instead.
+  // WARNING: OpenMP directive ``parallel`` specifies ``default(shared)``
+  //          clause. Consider using ``default(none)`` clause instead.
 }
 
-// parallel directive can have default clause, and said clause is
-// specified, but with firstprivate kind, which is not none, diagnose.
+// ``parallel`` directive can have ``default`` clause, and said clause is
+// specified, but with ``firstprivate`` kind, which is not ``none``, diagnose.
 void p0_3() {
 #pragma omp parallel default(firstprivate)
   ;
-  // WARNING: OpenMP directive parallel specifies default(firstprivate)
-  //          clause. Consider using default(none) clause instead.
+  // WARNING: OpenMP directive ``parallel`` specifies ``default(firstprivate)``
+  //          clause. Consider using ``default(none)`` clause instead.
 }
 ```
